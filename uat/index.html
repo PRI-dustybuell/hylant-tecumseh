@@ -31,7 +31,7 @@ input{width:100%;box-sizing:border-box;padding:8px;margin:0 0 8px;font:inherit;b
 .st{font-size:.78em;font-weight:700;border-radius:10px;padding:1px 8px;border:1px solid var(--ln)} .st.ok{background:var(--okbg);color:var(--okfg);border-color:var(--okfg)} .st.chg{background:var(--mdbg);color:var(--mdfg);border-color:var(--mdfg)} .st.mis{background:var(--nobg);color:var(--nofg);border-color:var(--nofg)}
 .scb p.reset{text-transform:none;letter-spacing:0;font-size:.92em;font-weight:400}
 </style></head><body><main>
-<h1>Tecumseh test data links</h1><p class="sub">Generated 2026-12-03 14:49. Every record is flagged Is_Test__c = true.</p>
+<h1>Tecumseh test data links</h1><p class="sub">Generated 2026-12-03 14:51. Every record is flagged Is_Test__c = true.</p>
 <div class="tabs" role="tablist">
 <button role="tab" aria-selected="true" data-t="p1">PRIFull records (210)</button>
 <button role="tab" aria-selected="false" data-t="p2">Production records (209)</button>
@@ -713,14 +713,14 @@ function show(id){tabs.forEach(function(b){b.setAttribute('aria-selected',b.data
 function filt(){var v=q.value.toLowerCase();document.querySelectorAll('.panel:not([hidden]) li').forEach(function(li){li.hidden=v&&li.textContent.toLowerCase().indexOf(v)<0});document.querySelectorAll('.panel:not([hidden]) section').forEach(function(s){s.hidden=v&&!s.querySelector('li:not([hidden])')})}
 document.querySelectorAll('.sub button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.sub button').forEach(function(x){x.setAttribute('aria-selected',x===b)});document.querySelectorAll('.subp').forEach(function(p){p.hidden=p.id!==b.dataset.s})})});
 tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t)})});q.addEventListener('input',filt);
-var STATUS_URL="";
+var STATUS_URL="https://hashylantadministrativeservices--prifull.sandbox.my.salesforce-sites.com/uatstatus/services/apexrest/uatstatus";
 function load(){
 if(!STATUS_URL){document.getElementById('sttxt').textContent='Record status is not connected yet.';document.getElementById('stref').hidden=true;return}
 document.getElementById('sttxt').textContent='Checking records in PRIFull...';
 fetch(STATUS_URL+(STATUS_URL.indexOf('?')<0?'?':'&')+'t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
 var keys=Object.keys(d.records),c={ok:0,changed:0,missing:0};keys.forEach(function(k){c[d.records[k].state]++});
 var cr=d.created||{},cs=Object.keys(cr).filter(function(k){return cr[k]}).map(function(k){return cr[k]+' '+k});
-document.getElementById('sttxt').textContent='Record status checked '+d.generated+' ('+d.org+'): '+c.ok+' untouched, '+c.changed+' changed, '+c.missing+' not found.'+(cs.length?' Created during UAT: '+cs.join('; ')+'.':'')+(d.errors&&d.errors.length?' Not checked: '+d.errors.join('; ')+'.':'')+'';
+document.getElementById('sttxt').textContent='Record status checked '+d.generated+' ('+d.org+'): '+c.ok+' untouched, '+c.changed+' changed, '+c.missing+' not found.'+(cs.length?' Created during UAT: '+cs.join('; ')+'.':'')+(d.errors&&d.errors.length?' Note: '+d.errors.join('; ')+'.':'')+'';
 document.querySelectorAll('.st').forEach(function(el){var suf='|'+el.dataset.k.split('|')[1],hit=keys.filter(function(k){return k.slice(-suf.length)===suf});if(!hit.length)return;
 var st=hit.some(function(k){return d.records[k].state==='changed'})?'changed':hit.every(function(k){return d.records[k].state==='ok'})?'ok':'missing';
 el.className='st '+({ok:'ok',changed:'chg',missing:'mis'})[st];el.textContent=st==='ok'?'Untouched':st==='changed'?'Changed':'Not found';
